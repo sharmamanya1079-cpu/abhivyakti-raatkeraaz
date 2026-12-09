@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abhivyakti Invites You – Raat Ke Raaz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0f0d1a;--card:#1b1830;--text:#f3f0ff;--muted:#a49fc4;--line:#342f55;--accent:#c9a8ff}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f4f1fb;--card:#fff;--text:#1d1830;--muted:#6b6590;--line:#ddd6f3;--accent:#6b3fd6}}
+:root[data-theme="light"]{--bg:#f4f1fb;--card:#fff;--text:#1d1830;--muted:#6b6590;--line:#ddd6f3;--accent:#6b3fd6}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;display:flex;justify-content:center;padding:24px 16px}
+.wrap{width:100%;max-width:440px}
+h1{text-align:center;font-size:28px;letter-spacing:.04em;margin:8px 0 4px}
+.sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px;font-family:system-ui,sans-serif}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:16px}
+input:focus{outline:2px solid var(--accent);border-color:transparent}
+button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff;font-family:system-ui,sans-serif}
+button:disabled{opacity:.5;cursor:default}
+.err{color:#ff6b6b;font-size:13px;margin-top:10px;min-height:16px;font-family:system-ui,sans-serif}
+.hidden{display:none}
+.reveal{text-align:center;padding:30px 10px}
+.swatches{display:flex;gap:10px;justify-content:center;margin:16px 0 4px}
+.sw{width:34px;height:34px;border-radius:50%;transition:transform .15s}
+.spin .sw{animation:pulse .5s infinite alternate}
+.spin .sw:nth-child(2){animation-delay:.12s}.spin .sw:nth-child(3){animation-delay:.24s}.spin .sw:nth-child(4){animation-delay:.36s}
+@keyframes pulse{to{transform:scale(1.35)}}
+.ticket{position:relative;border-radius:18px;color:#fff;padding:26px 22px 22px;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.35);overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:28px;height:28px;border-radius:50%;background:var(--bg)}
+.ticket::before{left:-14px}.ticket::after{right:-14px}
+.tk-top{font-size:12px;letter-spacing:.3em;opacity:.85;font-family:system-ui,sans-serif}
+.tk-name{font-size:30px;font-weight:700;margin:14px 0 4px;word-break:break-word}
+.tk-meta{font-size:13px;opacity:.9;font-family:system-ui,sans-serif}
+.tk-div{border-top:2px dashed rgba(255,255,255,.55);margin:22px 0 18px}
+.tk-welcome{font-size:18px}
+.tk-welcome b{font-size:22px}
+.tk-color{margin-top:8px;font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.note{text-align:center;color:var(--muted);font-size:12px;margin-top:14px;font-family:system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sub" style="margin-bottom:0;letter-spacing:.2em;text-transform:uppercase">Abhivyakti invites you</div>
+  <h1 id="evt">Raat Ke Raaz</h1>
+  <p class="sub">Nirma University · Registration</p>
+
+  <div class="panel" id="formPanel">
+    <label for="name">Full name</label>
+    <input id="name" autocomplete="name" maxlength="60">
+    <label for="roll">Roll number</label>
+    <input id="roll" maxlength="20">
+    <label for="email">Nirma email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@nirmauni.ac.in" maxlength="80">
+    <div class="err" id="err"></div>
+    <button id="go">Press here to get your colour</button>
+  </div>
+
+  <div class="panel reveal hidden" id="spinPanel">
+    <div>Choosing your colour…</div>
+    <div class="swatches spin">
+      <div class="sw" style="background:#e53935"></div><div class="sw" style="background:#2e9e4f"></div>
+      <div class="sw" style="background:#1e6fe0"></div><div class="sw" style="background:#f2c200"></div>
+    </div>
+  </div>
+
+  <div class="hidden" id="ticketWrap">
+    <div class="ticket" id="ticket">
+      <div class="tk-top">ABHIVYAKTI INVITES YOU</div>
+      <div class="tk-name" id="tName"></div>
+      <div class="tk-meta" id="tMeta"></div>
+      <div class="tk-div"></div>
+      <div class="tk-welcome">Welcome to <b id="tEvt">Raat Ke Raaz</b></div>
+      <div class="tk-welcome">and you are</div>
+      <div class="tk-color" id="tColor"></div>
+      <div class="tk-div" style="margin:18px 0 12px"></div>
+      <div class="tk-welcome" style="font-size:20px">रात हमारी, राज आपके</div>
+    </div>
+    <button id="dl" onclick="downloadTicket()">Download your ticket</button>
+    <div class="note">Save it and show it at the event.</div>
+  </div>
+</div>
+
+<script>
+var COLORS=[{n:"Red",c:"#d32f2f"},{n:"Green",c:"#2e8b4a"},{n:"Blue",c:"#1e63d6"},{n:"Yellow",c:"#e0a800"}];
+var $=function(id){return document.getElementById(id)};
+var busy=false;
+var SHEET_URL="";
+function saveReg(rec){if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(rec)})}catch(e){}}
+var cur=null;
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function drawTicket(t){
+  var W=1000,H=620,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  var c=cv.getContext("2d");var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,t.color.c);g.addColorStop(1,"#000");
+  c.fillStyle=g;rr(c,0,0,W,H,36);c.fill();c.fillStyle="rgba(255,255,255,.12)";c.beginPath();c.arc(W-90,90,160,0,7);c.fill();c.fillStyle="#fff";c.textAlign="center";
+  var sans="system-ui,Arial,sans-serif",ser="Georgia,serif";
+  c.font="600 24px "+sans;c.globalAlpha=.85;c.fillText("A B H I V Y A K T I   I N V I T E S   Y O U",W/2,70);c.globalAlpha=1;
+  var fs=64;c.font="700 "+fs+"px "+ser;while(c.measureText(t.name).width>W-120&&fs>26){fs-=2;c.font="700 "+fs+"px "+ser}c.fillText(t.name,W/2,170);
+  c.font="400 26px "+sans;c.globalAlpha=.9;c.fillText("Roll No. "+t.roll+"  ·  "+t.email,W/2,220);c.globalAlpha=1;
+  c.setLineDash([14,10]);c.strokeStyle="rgba(255,255,255,.6)";c.lineWidth=3;c.beginPath();c.moveTo(60,270);c.lineTo(W-60,270);c.stroke();c.setLineDash([]);
+  c.font="400 38px "+ser;c.fillText("Welcome to",W/2,340);c.font="700 58px "+ser;c.fillText("Raat Ke Raaz",W/2,410);c.font="400 34px "+ser;c.fillText("and you are",W/2,460);c.font="700 46px "+sans;c.fillText(t.color.n.toUpperCase(),W/2,520);c.font="400 34px "+ser;c.fillText("रात हमारी, राज आपके",W/2,582);return cv
+}
+function downloadTicket(){if(!cur)return;var cv=drawTicket(cur);cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Raat-Ke-Raaz-Ticket-"+cur.roll.replace(/[^a-z0-9]/gi,"")+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},"image/png")}
+$("go").addEventListener("click",function(){if(busy)return;var name=$("name").value.trim(),roll=$("roll").value.trim(),email=$("email").value.trim(),err=$("err");if(!name||!roll||!email){err.textContent="Please fill in all three fields.";return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent="Please enter a valid email.";return}if(!/nirmauni\.ac\.in$/i.test(email)){err.textContent="Please use your Nirma email (…@nirmauni.ac.in).";return}err.textContent="";busy=true;$("formPanel").classList.add("hidden");$("spinPanel").classList.remove("hidden");var pick=COLORS[Math.floor(Math.random()*COLORS.length)];setTimeout(function(){ $("spinPanel").classList.add("hidden");$("ticket").style.background="linear-gradient(145deg,"+pick.c+",#000 190%)";$("tName").textContent=name;$("tMeta").textContent="Roll No. "+roll+" · "+email;$("tColor").textContent="You are "+pick.n;$("ticketWrap").classList.remove("hidden");cur={name:name,roll:roll,email:email,color:pick};saveReg({name:name,roll:roll,email:email,color:pick.n,at:new Date().toISOString()})},1800)});
+</script>
+</body>
+</html>
